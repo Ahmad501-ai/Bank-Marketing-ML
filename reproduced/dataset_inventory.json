@@ -1,0 +1,19 @@
+{
+  "file": "bank-additional.csv",
+  "sha256": "7e59cf650004d65d1c9d6b08553bad2ee9a9ad70d594f536e3c584ee6ed5df50",
+  "records": 4119,
+  "columns": 21,
+  "raw_nan": 0,
+  "duplicate_rows": 0,
+  "class_counts": {
+    "no": 3668,
+    "yes": 451
+  },
+  "split_sizes": {
+    "train": 2883,
+    "validation": 618,
+    "test": 618
+  },
+  "seed": 42,
+  "note": "Whole-file inventory only; detailed EDA uses training."
+}

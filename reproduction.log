@@ -1,0 +1,14 @@
+Distribution shift:
+              Model               Condition  Repeats  High_rate  Positive_rate     F1  F1_SD  ROC_AUC  Precision  Recall  Cost
+      Random Forest                Original        1     0.4757         0.1100 0.5170    NaN   0.8103     0.4810  0.5588 131.0
+      Random Forest High-rate enriched (4x)       10     0.7903         0.0731 0.4213 0.0713   0.7546     0.5147  0.3625 101.8
+      Random Forest  Low-rate enriched (4x)       10     0.1846         0.1417 0.5563 0.0292   0.8358     0.4834  0.6580 151.9
+Logistic Regression                Original        1     0.4757         0.1100 0.5200    NaN   0.8021     0.4756  0.5735 130.0
+Logistic Regression High-rate enriched (4x)       10     0.7903         0.0731 0.4410 0.0593   0.7427     0.5208  0.3875  99.3
+Logistic Regression  Low-rate enriched (4x)       10     0.1846         0.1417 0.5563 0.0386   0.8281     0.4745  0.6743 151.5
+Tuned KNN
+Tuned Decision Tree
+Tuned Random Forest
+Tuned Logistic Regression
+Tuned SVM
+All development experiments complete.

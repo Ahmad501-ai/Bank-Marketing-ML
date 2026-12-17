@@ -1,0 +1,8 @@
+{
+  "feature": "euribor3m",
+  "training_median": 4.857,
+  "weight_multiplier": 4,
+  "repeats": 10,
+  "validation_rows": 618,
+  "note": "Synthetic mixture shift; resampling with replacement. No test rows, no retraining, no threshold changes. Not real temporal drift."
+}

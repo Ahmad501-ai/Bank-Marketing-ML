@@ -1,0 +1,6 @@
+{
+  "agreement": 0.9983818770226537,
+  "different_predictions": 1,
+  "note": "Equal distances at neighbor boundary can produce different neighbor choices; see KNN tests.",
+  "verified_tie": "Validation position 347: equal Euclidean distances at 5th/6th boundary (2.82859191). Scratch score 0.4; library score 0.6."
+}

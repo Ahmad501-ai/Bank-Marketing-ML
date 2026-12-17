@@ -1,0 +1,144 @@
+{
+  "dataset_file": "bank-additional.csv",
+  "dataset_rows": 4119,
+  "dataset_columns_including_target": 21,
+  "class_counts": {
+    "no": 3668,
+    "yes": 451
+  },
+  "split": {
+    "train": 2883,
+    "validation": 618,
+    "test": 618,
+    "stratified": true,
+    "random_state": 42
+  },
+  "prediction_time_excluded_features": [
+    "duration",
+    "campaign"
+  ],
+  "preprocessed_feature_count": 62,
+  "pca_components_for_95_variance": 27,
+  "pca_explained_variance": 0.9545945606697321,
+  "best_hyperparameters": {
+    "KNN": {
+      "classifier__n_neighbors": 5,
+      "classifier__p": 1,
+      "classifier__weights": "uniform"
+    },
+    "Decision Tree": {
+      "classifier__class_weight": "balanced",
+      "classifier__max_depth": 1,
+      "classifier__min_samples_leaf": 1
+    },
+    "Random Forest": {
+      "classifier__class_weight": "balanced_subsample",
+      "classifier__max_depth": 8,
+      "classifier__min_samples_leaf": 3,
+      "classifier__n_estimators": 100
+    },
+    "Logistic Regression": {
+      "classifier__C": 0.1,
+      "classifier__class_weight": "balanced"
+    },
+    "SVM": {
+      "classifier__C": 1,
+      "classifier__class_weight": "balanced",
+      "classifier__gamma": "scale"
+    }
+  },
+  "selected_thresholds": {
+    "Random Forest": {
+      "best_f1_threshold": 0.5,
+      "best_cost_threshold": 0.5,
+      "best_oof_f1": 0.48693259972489683
+    },
+    "Logistic Regression": {
+      "best_f1_threshold": 0.6,
+      "best_cost_threshold": 0.6,
+      "best_oof_f1": 0.47593582887700536
+    }
+  },
+  "nested_stability": [
+    {
+      "Model": "Random Forest",
+      "Nested CV F1 Mean": 0.481574513909087,
+      "Nested CV F1 Std": 0.04750679943203976,
+      "Nested CV F1 Min": 0.4305555555555556,
+      "Nested CV F1 Max": 0.5522388059701493,
+      "ROC-AUC Mean": 0.7537722292322293,
+      "ROC-AUC Std": 0.03531965911286357,
+      "Selected Threshold Mean": 0.525,
+      "Selected Threshold Range": "0.50-0.55",
+      "Outer Folds": 10
+    },
+    {
+      "Model": "Logistic Regression",
+      "Nested CV F1 Mean": 0.47265503720863933,
+      "Nested CV F1 Std": 0.03507635933650324,
+      "Nested CV F1 Min": 0.416,
+      "Nested CV F1 Max": 0.5277777777777778,
+      "ROC-AUC Mean": 0.7521170560125153,
+      "ROC-AUC Std": 0.02953355509139027,
+      "Selected Threshold Mean": 0.6500000000000001,
+      "Selected Threshold Range": "0.60-0.70",
+      "Outer Folds": 10
+    }
+  ],
+  "final_test_evaluation": {
+    "dataset": "bank-additional.csv",
+    "records": 4119,
+    "prediction_time": "before current call",
+    "excluded_features": [
+      "duration",
+      "campaign"
+    ],
+    "final_model": "Random Forest",
+    "hyperparameters": {
+      "classifier__class_weight": "balanced_subsample",
+      "classifier__max_depth": 8,
+      "classifier__min_samples_leaf": 3,
+      "classifier__n_estimators": 100
+    },
+    "decision_threshold": 0.5,
+    "training_plus_validation_records": 3501,
+    "test_records": 618,
+    "test_metrics": {
+      "Accuracy": 0.8640776699029126,
+      "Precision": 0.3924050632911392,
+      "Recall": 0.4626865671641791,
+      "F1": 0.4246575342465753,
+      "ROC-AUC": 0.7505485277785302,
+      "PR-AUC": 0.37289943450657276
+    },
+    "confusion_matrix": {
+      "TN": 503,
+      "FP": 48,
+      "FN": 36,
+      "TP": 31
+    },
+    "test_class_counts": {
+      "0": 551,
+      "1": 67
+    },
+    "selection_note": "Random Forest selected based on the strongest mean nested-CV F1, slightly higher ROC-AUC, and stronger robustness to missing values. Logistic Regression had a marginally higher holdout-validation F1 and better tolerance to injected numerical noise; this trade-off is documented."
+  },
+  "knn_from_scratch_comparison": [
+    {
+      "Implementation": "KNN From Scratch (NumPy)",
+      "Accuracy": 0.8915857605177994,
+      "Precision": 0.5161290322580645,
+      "Recall": 0.23529411764705882,
+      "F1": 0.32323232323232326,
+      "ROC-AUC": 0.7064438502673797
+    },
+    {
+      "Implementation": "Scikit-learn KNN",
+      "Accuracy": 0.889967637540453,
+      "Precision": 0.5,
+      "Recall": 0.23529411764705882,
+      "F1": 0.32,
+      "ROC-AUC": 0.7029946524064171
+    }
+  ]
+}

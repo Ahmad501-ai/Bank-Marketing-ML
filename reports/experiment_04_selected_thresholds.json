@@ -1,0 +1,12 @@
+{
+  "Random Forest": {
+    "best_f1_threshold": 0.5,
+    "best_cost_threshold": 0.5,
+    "best_oof_f1": 0.48693259972489683
+  },
+  "Logistic Regression": {
+    "best_f1_threshold": 0.6,
+    "best_cost_threshold": 0.6,
+    "best_oof_f1": 0.47593582887700536
+  }
+}

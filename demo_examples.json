@@ -1,0 +1,56 @@
+[
+  {
+    "inputs": {
+      "age": 38.0,
+      "pdays": 999,
+      "previous": 0,
+      "emp.var.rate": 1.1,
+      "cons.price.idx": 93.749,
+      "cons.conf.idx": -41.8,
+      "euribor3m": 4.857,
+      "nr.employed": 5191.0,
+      "job": "admin.",
+      "marital": "married",
+      "education": "university.degree",
+      "default": "no",
+      "housing": "yes",
+      "loan": "no",
+      "contact": "cellular",
+      "month": "may",
+      "day_of_week": "mon",
+      "poutcome": "nonexistent"
+    },
+    "result": {
+      "score": 0.2303033127558024,
+      "threshold": 0.5,
+      "prediction": "No"
+    }
+  },
+  {
+    "inputs": {
+      "age": 52,
+      "pdays": 3,
+      "previous": 4,
+      "emp.var.rate": -1.8,
+      "cons.price.idx": 93.876,
+      "cons.conf.idx": -40.0,
+      "euribor3m": 0.677,
+      "nr.employed": 5008.7,
+      "job": "technician",
+      "marital": "married",
+      "education": "university.degree",
+      "default": "no",
+      "housing": "no",
+      "loan": "no",
+      "contact": "cellular",
+      "month": "may",
+      "day_of_week": "thu",
+      "poutcome": "success"
+    },
+    "result": {
+      "score": 0.9729144836979395,
+      "threshold": 0.5,
+      "prediction": "Yes"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "KNN": {
+    "classifier__n_neighbors": 5,
+    "classifier__p": 1,
+    "classifier__weights": "uniform"
+  },
+  "Decision Tree": {
+    "classifier__class_weight": "balanced",
+    "classifier__max_depth": 1,
+    "classifier__min_samples_leaf": 1
+  },
+  "Random Forest": {
+    "classifier__class_weight": "balanced_subsample",
+    "classifier__max_depth": 8,
+    "classifier__min_samples_leaf": 3,
+    "classifier__n_estimators": 100
+  },
+  "Logistic Regression": {
+    "classifier__C": 0.1,
+    "classifier__class_weight": "balanced"
+  },
+  "SVM": {
+    "classifier__C": 1,
+    "classifier__class_weight": "balanced",
+    "classifier__gamma": "scale"
+  }
+}

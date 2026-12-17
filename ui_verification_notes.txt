@@ -1,0 +1,2 @@
+Streamlit default input test passed: {'Predicted class': 'No', 'Uncalibrated score': '0.230', 'Threshold': '0.50'}
+Streamlit 1.68.0 AppTest, Python 3.12.16. This automated check covers the default form submission. Browser layout was not visually verified.

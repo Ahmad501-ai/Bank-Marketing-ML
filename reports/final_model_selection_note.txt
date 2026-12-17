@@ -1,0 +1,11 @@
+FINAL MODEL SELECTION
+Primary model: Random Forest
+Parameters: {'classifier__class_weight': 'balanced_subsample', 'classifier__max_depth': 8, 'classifier__min_samples_leaf': 3, 'classifier__n_estimators': 100}
+Decision threshold: 0.5
+
+Rationale:
+- Highest mean nested repeated-CV F1 among the two finalists.
+- Slightly higher validation ROC-AUC.
+- Better performance retention under missing-value corruption.
+- Logistic Regression is retained as a comparison model because it had slightly higher holdout-validation F1 and better tolerance to injected numerical noise.
+- Test set was kept untouched until this final evaluation.

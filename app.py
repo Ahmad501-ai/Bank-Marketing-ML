@@ -91,3 +91,14 @@ with panel:
         st.write("This Random Forest uses historical Portuguese campaign data. It excludes call duration "
                  "and the current campaign count. It can miss subscribers and flag non-subscribers. "
                  "Performance on current customers is unknown.")
+
+with st.expander("Which inputs matter most to the model?"):
+    reports = Path(__file__).resolve().parent / "reports"
+    st.image((reports / "feature_importance.svg").read_text(encoding="utf-8"))
+    st.caption("Each bar combines all encoded columns for one input. The previous contact "
+               "interval includes the derived contact indicator. Importance describes the "
+               "whole forest and gives no direction or causal effect for an individual. "
+               "Inputs with many possible values can receive more weight.")
+    st.download_button("Download all 18 importance scores",
+                       (reports / "feature_importance.csv").read_bytes(),
+                       file_name="feature_importance.csv", mime="text/csv")

@@ -16,3 +16,7 @@ All development experiments were executed from `run_experiments.py` on the fixed
 Additional app audit: moved the feature engineering function into an importable module to fix serialization; corrected the handling of `pdays=999` with prior unsuccessful contacts; removed misleading probability wording. 14 core/HTTP tests passed, including a new regression test for both demo predictions. The default Streamlit AppTest passed. No visual browser check was performed.
 
 The verification run reproduced all 98 grid candidates' scores and parameters. Timing columns varied. The regenerated KNN agreement JSON omitted the archived manual tie annotation but reproduced the same mismatch count. The retrained model matched the supplied artifact byte for byte.
+
+## Follow-up application verification
+
+The follow-up changes added the grouped forest importance view, performance dashboard, input validation and UI regression coverage without retuning the locked model. The latest recorded run passed 22 core/HTTP tests and 5 Streamlit AppTests; see [application test log](application_test_log.txt). Dashboard rankings come from Experiment 3 (before threshold selection), while the final test tab displays the locked model's already-published held-out metrics. Browser layout was not visually verified. These checks do not constitute a new experiment or performance improvement.

@@ -1,2 +1,13 @@
-Streamlit default input test passed: {'Predicted class': 'No', 'Uncalibrated score': '0.230', 'Threshold': '0.50'}
-Streamlit 1.68.0 AppTest, Python 3.12.16. This automated check covers the default form submission. Browser layout was not visually verified.
+Automated Streamlit AppTest, Python 3.12.16, Streamlit 1.68.0.
+test_change_clears_prediction_and_reset_restores_defaults (__main__.StreamlitTests.test_change_clears_prediction_and_reset_restores_defaults) ... ok
+test_dashboard_metrics_and_all_rankings (__main__.StreamlitTests.test_dashboard_metrics_and_all_rankings) ... ok
+test_default_prediction (__main__.StreamlitTests.test_default_prediction) ... ok
+test_inconsistent_campaign_shows_error_and_recovers (__main__.StreamlitTests.test_inconsistent_campaign_shows_error_and_recovers) ... ok
+test_saved_profiles (__main__.StreamlitTests.test_saved_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.205s
+
+OK
+
+Framework warnings about use_container_width deprecation and missing ScriptRunContext in bare mode were emitted. No visual browser layout check was performed.

@@ -1,5 +1,7 @@
 """Common input validation and prediction logic for both interfaces."""
 import json, math
+from collections.abc import Mapping
+from numbers import Real
 from functools import lru_cache
 from pathlib import Path
 import joblib
@@ -15,13 +17,19 @@ def load_model(): return joblib.load(ROOT/'final_bank_marketing_model.joblib')
 def schema(): return json.loads((ROOT/'streamlit_input_schema.json').read_text())
 
 def validate(values):
+    if not isinstance(values, Mapping):
+        raise ValueError("Provide customer inputs as a mapping of field names to values.")
     spec=schema(); result={}
     for name in INPUTS:
         if name not in values: raise ValueError(f'Missing field: {name}')
         v=values[name]
         if name in NUMERIC:
-            try: v=float(v)
-            except (ValueError,TypeError): raise ValueError(f'{LABELS[name]} must be numeric.') from None
+            if isinstance(v, bool) or not isinstance(v, (Real, str)):
+                raise ValueError(f'{LABELS[name]} must be a number.')
+            try:
+                v = float(v)
+            except (ValueError, TypeError, OverflowError):
+                raise ValueError(f'{LABELS[name]} must be a finite number.') from None
             if not math.isfinite(v): raise ValueError(f'{LABELS[name]} must be finite.')
             lo,hi=spec['numeric_ranges'][name]
             if name=='pdays' and v==999: pass
@@ -29,7 +37,8 @@ def validate(values):
             if name in INTEGER:
                 if not v.is_integer(): raise ValueError(f'{LABELS[name]} must be an integer.')
                 v=int(v)
-        elif v not in spec['categorical_options'][name]: raise ValueError(f'Unsupported category: {name}')
+        elif not isinstance(v, str) or v not in spec['categorical_options'][name]:
+            raise ValueError(f'{LABELS[name]} has an unsupported category. Choose one of the listed options.')
         result[name]=v
     # pdays=999 and previous>0 coexist in the source data; do not conflate them.
     if result['pdays']!=999 and result['previous']==0: raise ValueError('A recorded previous-contact interval requires at least one previous contact.')

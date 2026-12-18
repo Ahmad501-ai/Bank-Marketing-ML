@@ -31,8 +31,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             n=int(self.headers.get('Content-Length','0'))
-            if n>10000: raise ValueError('Request too large')
-            values={k:v[0] for k,v in parse_qs(self.rfile.read(n).decode(),keep_blank_values=True).items()}; self.reply(render(values,predict_customer(values)))
+            if not 0 <= n <= 10000:
+                raise ValueError('Invalid request size')
+            fields = parse_qs(self.rfile.read(n).decode(), keep_blank_values=True)
+            if any(len(values) != 1 for values in fields.values()):
+                raise ValueError('Submit exactly one value per field.')
+            values = {key: items[0] for key, items in fields.items()}
+            self.reply(render(values, predict_customer(values)))
         except ValueError as e: self.reply(render(locals().get('values'),error=str(e)),400)
 
 if __name__=='__main__':

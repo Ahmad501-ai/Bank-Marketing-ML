@@ -10,7 +10,8 @@ import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier
 from common import split_data, ROOT
 from preprocessing import INPUTS, add_point_in_time_features
-from prediction import predict_customer, schema, load_model
+from prediction import predict_customer, schema, load_model, validate
+from feature_importance import grouped_importance
 from knn_from_scratch import KNNFromScratch
 from local_preview import Handler
 
@@ -59,6 +60,66 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaises(ValueError): predict_customer({**self.defaults,'age':-1})
         with self.assertRaises(ValueError): predict_customer({**self.defaults,'job':'not-a-category'})
         with self.assertRaises(ValueError): predict_customer({**self.defaults,'pdays':5,'previous':0})
+    def test_missing_input_and_wrong_container(self):
+        partial = self.defaults.copy()
+        del partial["age"]
+        with self.assertRaisesRegex(ValueError, "Missing field: age"):
+            validate(partial)
+        for values in (None, [], "invalid"):
+            with self.subTest(type=type(values).__name__), self.assertRaises(ValueError):
+                validate(values)
+
+    def test_invalid_numeric_types_and_nonfinite_values(self):
+        for value in (True, False, None, [], [38], np.array([38]),
+                      "NaN", float("inf"), float("-inf"), 10**400, "bad"):
+            with self.subTest(type=type(value).__name__), self.assertRaises(ValueError):
+                validate({**self.defaults, "age": value})
+
+    def test_all_numeric_boundaries(self):
+        for field, (lo, hi) in schema()["numeric_ranges"].items():
+            for boundary in (lo, hi):
+                values = {**self.defaults, field: boundary}
+                if field == "pdays":
+                    values.update(previous=1, poutcome="failure")
+                elif field == "previous" and boundary > 0:
+                    values["poutcome"] = "failure"
+                with self.subTest(field=field, boundary=boundary):
+                    self.assertEqual(float(validate(values)[field].iloc[0]), boundary)
+            for outside in (lo - 1, hi + 1):
+                with self.subTest(field=field, outside=outside), self.assertRaises(ValueError):
+                    validate({**self.defaults, field: outside})
+
+    def test_fractional_integer_and_campaign_consistency(self):
+        for update in ({"age": 38.5}, {"previous": 1.5}, {"pdays": 2.5},
+                       {"pdays": 2}, {"poutcome": "success"}, {"previous": 1}):
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                validate({**self.defaults, **update})
+
+    def test_invalid_category_types(self):
+        for value in (None, 1, True, ["admin."], {"job": "admin."}, np.array(["admin."])):
+            with self.subTest(type=type(value).__name__), self.assertRaises(ValueError):
+                validate({**self.defaults, "job": value})
+
+    def test_numeric_strings_match_direct_prediction(self):
+        strings = {key: str(value) for key, value in self.defaults.items()}
+        self.assertEqual(predict_customer(strings), predict_customer(self.defaults))
+
+    def test_feature_importance_report(self):
+        actual = grouped_importance(load_model())
+        expected = pd.read_csv(ROOT / "reports" / "feature_importance.csv")
+        self.assertEqual(set(actual.feature), set(INPUTS))
+        self.assertAlmostEqual(actual.importance.sum(), 1.0)
+        self.assertTrue(actual.importance.is_monotonic_decreasing)
+        pd.testing.assert_frame_equal(actual, expected)
+
+    def test_http_duplicate_input(self):
+        data = (urlencode(self.defaults) + "&age=55").encode()
+        with self.assertRaises(HTTPError) as ctx:
+            urlopen(Request(self.url, data=data))
+        self.assertEqual(ctx.exception.code, 400)
+        with ctx.exception as response:
+            self.assertIn(b"exactly one value per field", response.read())
+
     def test_missing_sentinel_with_prior_failure(self):
         values={**self.defaults,'pdays':999,'previous':1,'poutcome':'failure'}
         self.assertIn(predict_customer(values)['prediction'],['Yes','No'])

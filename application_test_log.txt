@@ -1,23 +1,32 @@
+test_all_numeric_boundaries (test_project.ProjectTests.test_all_numeric_boundaries) ... ok
 test_excluded_fields_do_not_change_score (test_project.ProjectTests.test_excluded_fields_do_not_change_score) ... ok
+test_feature_importance_report (test_project.ProjectTests.test_feature_importance_report) ... ok
 test_fixed_split (test_project.ProjectTests.test_fixed_split) ... ok
+test_fractional_integer_and_campaign_consistency (test_project.ProjectTests.test_fractional_integer_and_campaign_consistency) ... ok
 test_fresh_load_and_predict (test_project.ProjectTests.test_fresh_load_and_predict) ... ok
-test_http_get (test_project.ProjectTests.test_http_get) ... 127.0.0.1 - - [17/Dec/2026 10:35:35] "GET / HTTP/1.1" 200 -
+test_http_duplicate_input (test_project.ProjectTests.test_http_duplicate_input) ... 127.0.0.1 - - [18/Dec/2026 03:34:28] "POST / HTTP/1.1" 400 -
 ok
-test_http_invalid_input (test_project.ProjectTests.test_http_invalid_input) ... 127.0.0.1 - - [17/Dec/2026 10:35:35] "POST / HTTP/1.1" 400 -
+test_http_get (test_project.ProjectTests.test_http_get) ... 127.0.0.1 - - [18/Dec/2026 03:34:28] "GET / HTTP/1.1" 200 -
 ok
-test_http_post_positive_prediction (test_project.ProjectTests.test_http_post_positive_prediction) ... 127.0.0.1 - - [17/Dec/2026 10:35:35] "POST / HTTP/1.1" 200 -
+test_http_invalid_input (test_project.ProjectTests.test_http_invalid_input) ... 127.0.0.1 - - [18/Dec/2026 03:34:28] "POST / HTTP/1.1" 400 -
 ok
-test_http_post_real_prediction (test_project.ProjectTests.test_http_post_real_prediction) ... 127.0.0.1 - - [17/Dec/2026 10:35:35] "POST / HTTP/1.1" 200 -
+test_http_post_positive_prediction (test_project.ProjectTests.test_http_post_positive_prediction) ... 127.0.0.1 - - [18/Dec/2026 03:34:28] "POST / HTTP/1.1" 200 -
 ok
+test_http_post_real_prediction (test_project.ProjectTests.test_http_post_real_prediction) ... 127.0.0.1 - - [18/Dec/2026 03:34:28] "POST / HTTP/1.1" 200 -
+ok
+test_invalid_category_types (test_project.ProjectTests.test_invalid_category_types) ... ok
 test_invalid_input (test_project.ProjectTests.test_invalid_input) ... ok
+test_invalid_numeric_types_and_nonfinite_values (test_project.ProjectTests.test_invalid_numeric_types_and_nonfinite_values) ... ok
 test_knn_small_exact (test_project.ProjectTests.test_knn_small_exact) ... ok
 test_knn_zero_distance_and_tie (test_project.ProjectTests.test_knn_zero_distance_and_tie) ... ok
+test_missing_input_and_wrong_container (test_project.ProjectTests.test_missing_input_and_wrong_container) ... ok
 test_missing_sentinel_with_prior_failure (test_project.ProjectTests.test_missing_sentinel_with_prior_failure) ... ok
 test_no_leakage_and_pdays (test_project.ProjectTests.test_no_leakage_and_pdays) ... ok
+test_numeric_strings_match_direct_prediction (test_project.ProjectTests.test_numeric_strings_match_direct_prediction) ... ok
 test_saved_demo_examples (test_project.ProjectTests.test_saved_demo_examples) ... ok
 test_two_classes_and_input_matches (test_project.ProjectTests.test_two_classes_and_input_matches) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.665s
+Ran 22 tests in 0.635s
 
 OK
